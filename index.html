@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport settings for responsive display across mobile, tablet, and desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workman Permit RWP/2026/09273 - Government of Odisha</title>
+
+  <!-- Tailwind CSS for clean layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base typography and read-only page styling */
+    :root {
+      --paper-bg: #ffffff;
+      --slate-bg: #e5e7eb;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border-dark: #374151;
+      --border-light: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--slate-bg);
+      color: var(--ink);
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Outer viewport wrapper */
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px 36px;
+    }
+
+    /* Minimal top bar with only a Print / Save PDF button */
+    .action-bar {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #111827;
+      color: #ffffff;
+      border: 1px solid #111827;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .print-btn:hover {
+      background-color: #1f2937;
+    }
+
+    .print-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* A4-proportioned certificate sheet */
+    .sheet-wrapper {
+      width: 100%;
+      max-width: 210mm;
+      background-color: var(--paper-bg);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      padding: 10mm;
+    }
+
+    /* Outer & inner double-border frame matching the document */
+    .outer-frame {
+      border: 1.5px solid var(--border-dark);
+      padding: 3.5px;
+      background: var(--paper-bg);
+    }
+
+    .inner-frame {
+      border: 1px solid var(--border-light);
+      padding: 16px 22px 18px;
+      position: relative;
+      min-height: 256mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header section with top square emblem box and right-aligned applicant photo box */
+    .top-header {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .emblem-box {
+      width: 58px;
+      height: 64px;
+      border: 1px solid #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .photo-box-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-box {
+      width: 82px;
+      height: 98px;
+      border: 1px solid #6b7280;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-caption {
+      font-size: 8.5px;
+      color: #374151;
+      margin-top: 3px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .govt-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #111827;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .dept-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .board-subtitle {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #1f2937;
+      text-align: center;
+      margin-top: 1px;
+      line-height: 1.3;
+    }
+
+    .form-meta {
+      font-size: 8.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: #1f2937;
+      text-align: center;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .permit-heading {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #111827;
+      text-align: center;
+      margin-top: 8px;
+      letter-spacing: 0.25px;
+    }
+
+    /* Certification recital paragraph */
+    .recital {
+      font-size: 9.5px;
+      line-height: 1.48;
+      color: #1f2937;
+      margin: 18px 8px 16px;
+      text-align: left;
+    }
+
+    /* Permit details table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 18px;
+      padding-left: 8px;
+    }
+
+    .details-table td {
+      padding: 4.2px 4px;
+      vertical-align: top;
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .details-table td.label {
+      width: 39%;
+      padding-left: 16px;
+      font-style: italic;
+      color: #1f2937;
+    }
+
+    .details-table td.sep {
+      width: 5%;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .details-table td.value {
+      width: 56%;
+      color: #111827;
+      word-break: break-word;
+    }
+
+    /* Bottom verification, signature, and authority block */
+    .auth-row {
+      display: grid;
+      grid-template-columns: 124px 1fr 1.25fr;
+      align-items: end;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .qr-wrap {
+      width: 118px;
+      height: 118px;
+      border: 1px solid #d1d5db;
+      padding: 4px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 4px;
+    }
+
+    .signature-caption {
+      font-size: 8.5px;
+      color: #374151;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .authority-block {
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.32;
+      color: #111827;
+      padding-bottom: 4px;
+      position: relative;
+    }
+
+    .authority-sign-wrap {
+      position: relative;
+      width: 196px;
+      height: 62px;
+      margin: 0 auto 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .digital-stamp-note {
+      font-size: 6.4px;
+      color: #4b5563;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    /* Footer disclaimers */
+    .footer-section {
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .computer-note {
+      font-size: 7.6px;
+      color: #4b5563;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .nb-box {
+      border: 1px dashed #6b7280;
+      padding: 4px 8px;
+      font-size: 7.6px;
+      color: #1f2937;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .nb-link {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .safety-bar {
+      background-color: #6b7280;
+      color: #ffffff;
+      font-size: 7.8px;
+      font-weight: 600;
+      padding: 4px 8px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Reference line below the frame */
+    .reference-line {
+      width: 100%;
+      max-width: 210mm;
+      margin-top: 6px;
+      padding: 0 4px;
+      font-size: 8.2px;
+      color: #111827;
+      word-break: break-all;
+    }
+
+    /* Responsive adjustments for narrow mobile screens */
+    @media (max-width: 640px) {
+      .sheet-wrapper {
+        padding: 4mm;
+      }
+
+      .inner-frame {
+        padding: 12px 10px 14px;
+        min-height: auto;
+      }
+
+      .top-header {
+        padding-top: 96px;
+      }
+
+      .photo-box-wrap {
+        top: 0;
+        right: 50%;
+        transform: translateX(50%);
+      }
+
+      .emblem-box {
+        display: none;
+      }
+
+      .details-table td.label {
+        padding-left: 4px;
+        width: 42%;
+      }
+
+      .details-table td.sep {
+        width: 4%;
+      }
+
+      .details-table td.value {
+        width: 54%;
+      }
+
+      .auth-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 16px;
+      }
+    }
+
+    /* Print / Save as PDF rules: hide action bar and keep A4 proportions */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+
+      html, body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+
+      .page-shell {
+        min-height: auto;
+        padding: 0;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      .sheet-wrapper {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .inner-frame {
+        min-height: 274mm;
+      }
+
+      .reference-line {
+        max-width: 100%;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Single print/PDF action button (hidden during print) -->
+    <div class="action-bar">
+      <button type="button" class="print-btn" onclick="window.print()" aria-label="Print or Save Certificate as PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+
+    <main class="sheet-wrapper">
+      <div class="outer-frame">
+        <div class="inner-frame">
+          <div>
+            <!-- Header block with emblem placeholder, applicant photo slot, and official titles -->
+            <header class="top-header">
+              <div class="emblem-box" aria-label="Emblem Placeholder"></div>
+
+              <!-- Fixed static photo path (no upload or customization controls) -->
+              <div class="photo-box-wrap">
+                <div class="photo-box" aria-label="Applicant Photograph">
+                  <img
+                    id="applicant-photo-img"
+                    src="pic/papini pic.png"
+                    alt="Applicant Photograph Prasanjit Pradhan"
+                    class="w-full h-full object-cover"
+                  />
+                  <!-- Automatic fallback portrait SVG if photo fails to load -->
+                  <svg id="applicant-photo-fallback" width="56" height="72" viewBox="0 0 56 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display: none;">
+                    <circle cx="28" cy="23" r="11" fill="#9ca3af" />
+                    <path d="M9 66C9 51.6406 17.5066 42 28 42C38.4934 42 47 51.6406 47 66V72H9V66Z" fill="#9ca3af" />
+                  </svg>
+                </div>
+                <div class="photo-caption">Applicant Photograph</div>
+              </div>
+
+              <div class="govt-title">GOVERNMENT OF ODISHA</div>
+              <div class="dept-subtitle">ENERGY DEPARTMENT</div>
+              <div class="board-subtitle">ELECTRICAL LICENSING BOARD, ODISHA, BHUBANESWAR</div>
+              <div class="form-meta">FORM-F<br />(Regulation 17)</div>
+              <div class="permit-heading">WORKMAN PERMIT RWP/2026/09273</div>
+            </header>
+
+            <!-- Statutory recital paragraph -->
+            <p class="recital">
+              I do hereby certify that Workman Permit issued to <strong>PRASANJIT PRADHAN</strong> has been renewed on this day and
+              permitted to work in electrical installation the State of Odisha under direct supervision of a person holding
+              appropriate category of Supervisor certificate of competency for the purpose of Regulation 31 (1) of the Central
+              Electricity Authority (Measures Relating to Safety &amp; Electric Supply) Regulations, 2023.
+            </p>
+
+            <!-- Static read-only permit data fields -->
+            <table class="details-table" role="presentation">
+              <tbody>
+                <tr>
+                  <td class="label">Name of the Permit Holder</td>
+                  <td class="sep">-</td>
+                  <td class="value">PRASANJIT PRADHAN</td>
+                </tr>
+                <tr>
+                  <td class="label">Father's Name</td>
+                  <td class="sep">-</td>
+                  <td class="value">PRADEEP PRADHAN</td>
+                </tr>
+                <tr>
+                  <td class="label">Address</td>
+                  <td class="sep">-</td>
+                  <td class="value">AT- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EKALAPUR, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO-<br />MALIANCHA,MAHAKALAPADA,KENDRAPARA</td>
+                </tr>
+                <tr>
+                  <td class="label">Date of Birth</td>
+                  <td class="sep">-</td>
+                  <td class="value">18/03/2002</td>
+                </tr>
+                <tr>
+                  <td class="label">Mobile No.</td>
+                  <td class="sep">-</td>
+                  <td class="value">9668272859</td>
+                </tr>
+                <tr>
+                  <td class="label">Email Id</td>
+                  <td class="sep">-</td>
+                  <td class="value">pradhanprasanjit2002@gmail .com</td>
+                </tr>
+                <tr>
+                  <td class="label">Category of Permit</td>
+                  <td class="sep">-</td>
+                  <td class="value">Lineman Permit-MV</td>
+                </tr>
+                <tr>
+                  <td class="label">Permit No.</td>
+                  <td class="sep">-</td>
+                  <td class="value">KNP 4389</td>
+                </tr>
+                <tr>
+                  <td class="label">Type of work</td>
+                  <td class="sep">-</td>
+                  <td class="value">Permitted to work in overhead and underground<br />installation including equipment upto 650V</td>
+                </tr>
+                <tr>
+                  <td class="label">Date of Issue</td>
+                  <td class="sep">-</td>
+                  <td class="value">17/12/2026</td>
+                </tr>
+                <tr>
+                  <td class="label">Valid Upto</td>
+                  <td class="sep">-</td>
+                  <td class="value">24/09/2031</td>
+                </tr>
+                <tr>
+                  <td class="label">In Operative period</td>
+                  <td class="sep">-</td>
+                  <td class="value">25-09-2026 to 28-11-2026</td>
+                </tr>
+                <tr>
+                  <td class="label">Working Under</td>
+                  <td class="sep">-</td>
+                  <td class="value">w.e.f</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <!-- QR code, Applicant signature, and Issuing Authority block -->
+            <section class="auth-row" aria-label="Verification and Signatures">
+              <!-- Fixed static QR path with automatic deterministic SVG fallback -->
+              <div class="qr-wrap" id="qr-container" aria-label="Verification QR Code">
+                <img
+                  id="qr-code-img"
+                  src="./assets/qr-code.png"
+                  alt="Verification QR Code for RWP/2026/09273"
+                  class="w-full h-full object-contain"
+                />
+                <div id="qr-code-fallback" class="w-full h-full" style="display: none;"></div>
+              </div>
+
+              <div class="signature-block">
+                <!-- Fixed static signature path (no upload or customization controls) -->
+                <img
+                  id="applicant-signature-img"
+                  src="pic/WhatsApp Image 2026-12-24 at 12.34.53 PM.jpeg"
+                  alt="Applicant Signature of Prasanjit Pradhan"
+                  style="width: 152px; height: 58px; object-fit: contain;"
+                />
+                <!-- Automatic fallback signature SVG if signature fails to load -->
+                <svg id="applicant-signature-fallback" width="152" height="58" viewBox="0 0 220 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Applicant Signature" style="display: none;">
+                  <path d="M18 58C26 30 37 12 44 14C49 16 36 49 32 61C40 46 53 33 61 36C66 38 61 52 68 51C74 50 82 32 88 35C93 38 89 53 96 51C104 49 116 16 123 11C127 8 116 49 122 55C127 60 138 39 146 42C152 44 150 55 158 52C165 49 173 37 182 41C189 44 195 50 204 47" stroke="#0f172a" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M36 33C48 31 61 30 74 30" stroke="#1f2937" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M12 68C68 64 138 62 208 64" stroke="#374151" stroke-width="1.25" stroke-linecap="round" />
+                </svg>
+                <div class="signature-caption">Applicant Signature</div>
+              </div>
+
+              <div class="authority-block">
+                                  <div class="authority-sign-wrap" aria-label="Issuing Authority Official Seal and Signature">
+                  <svg width="186" height="60" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <ellipse cx="110" cy="39" rx="66" ry="27" transform="rotate(-7 110 39)" stroke="#1e3a8a" stroke-opacity="0.58" stroke-width="1.6" stroke-dasharray="3 1.5" />
+                    <ellipse cx="110" cy="39" rx="59" ry="22" transform="rotate(-7 110 39)" stroke="#1e3a8a" stroke-opacity="0.45" stroke-width="1" />
+                    <text x="110" y="25" text-anchor="middle" transform="rotate(-7 110 39)" fill="#1e3a8a" fill-opacity="0.62" font-size="6.8" font-weight="700" letter-spacing="0.9">ELECTRICAL INSPECTOR</text>
+                    <text x="110" y="57" text-anchor="middle" transform="rotate(-7 110 39)" fill="#1e3a8a" fill-opacity="0.62" font-size="6.8" font-weight="700" letter-spacing="1.2">CUTTACK • ODISHA</text>
+                    <!-- Overlapping handwritten authority signature -->
+                    <path d="M44 47C57 26 70 15 77 18C83 21 71 45 77 48C83 51 96 29 107 32C116 34 114 48 124 46C134 44 148 22 159 25C168 28 164 43 176 40" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M52 52C95 48 142 46 184 48" stroke="#111827" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                </div>
+              <div class="digital-stamp-note">
+                  Digitally signed by AUTHORITY SUBHAKNTA RANASINGH<br />
+                  Date: 2026.12.17 18:13:15 PM
+                </div>
+                <div class="font-bold">Additional Chief Engineer-cum-Electrical Inspector</div>
+                <div class="font-semibold">Cuttack</div>
+                <div class="font-bold mt-0.5">17/12/2026</div>
+              </div>
+            </section>
+
+            <!-- Footer disclaimers -->
+            <footer class="footer-section">
+              <div class="computer-note">**** This is a Computer Generated Document And Does Not Require a Signature ****</div>
+              <div class="nb-box">
+                N.B.: Please Note: This document is not valid unless it is checked/verified with the official website:
+                <span class="nb-link">https://elboelectricityodisha.nic.in</span>
+              </div>
+              <div class="safety-bar">
+                Always treat circuit as alive until you have proved them to be dead. Save energy, Save Nature.
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom reference line -->
+    <div class="reference-line">
+      Reference No: RWP/2026/09273 To View: https://edistrict.odisha.gov.in/t/1sMts56FFECD9 Token No: 56FFECD9
+    </div>
+  </div>
+
+  <script>
+    // Hardcoded static asset paths (no upload or customization controls)
+    const APPLICANT_PHOTO_PATH = "pic/papini pic.png";
+    const APPLICANT_SIGNATURE_PATH = "pic/WhatsApp Image 2026-12-24 at 12.34.53 PM.jpeg";
+    const QR_CODE_PATH = "./assets/qr-code.png";
+
+    /**
+     * Binds a static image element to a fixed asset path with automatic fallback display.
+     */
+    function bindStaticAsset(path, imgId, fallbackId, onFallback) {
+      const imgEl = document.getElementById(imgId);
+      const fallbackEl = document.getElementById(fallbackId);
+      if (!imgEl || !fallbackEl) return;
+
+      function showFallback() {
+        imgEl.style.display = "none";
+        fallbackEl.style.display = "block";
+        if (typeof onFallback === "function") {
+          onFallback(fallbackEl);
+        }
+      }
+
+      imgEl.addEventListener("error", showFallback, { once: true });
+      imgEl.src = path;
+
+      if (imgEl.complete && imgEl.naturalWidth === 0) {
+        showFallback();
+      }
+    }
+
+    /**
+     * Generates a deterministic SVG QR-style matrix from a fixed verification payload.
+     */
+    function renderDeterministicQR(targetEl) {
+      if (!targetEl) return;
+
+      const payload = "RWP/2026/09273|PRASANJIT PRADHAN|KNP 4389|17/12/2026|56FFECD9";
+      const size = 25;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+
+      let hash = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        hash ^= payload.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function nextBit() {
+        hash ^= hash << 13;
+        hash ^= hash >>> 17;
+        hash ^= hash << 5;
+        return (hash >>> 0) % 2 === 0 ? 1 : 0;
+      }
+
+      function drawFinder(startRow, startCol) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = startRow + r;
+            const cc = startCol + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+
+            const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            const isSeparator = r === -1 || r === 7 || c === -1 || c === 7;
+
+            if (isSeparator) {
+              matrix[rr][cc] = 0;
+            } else if (isBorder || isCenter) {
+              matrix[rr][cc] = 1;
+            } else {
+              matrix[rr][cc] = 0;
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        matrix[6][i] = i % 2 === 0 ? 1 : 0;
+        matrix[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      for (let r = 17; r <= 21; r++) {
+        for (let c = 17; c <= 21; c++) {
+          const edge = r === 17 || r === 21 || c === 17 || c === 21;
+          const center = r === 19 && c === 19;
+          matrix[r][c] = edge || center ? 1 : 0;
+        }
+      }
+
+      const rects = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          const inTiming = r === 6 || c === 6;
+          const inAlign = r >= 17 && r <= 21 && c >= 17 && c <= 21;
+
+          if (!inTopLeft && !inTopRight && !inBottomLeft && !inTiming && !inAlign) {
+            matrix[r][c] = nextBit();
+          }
+
+          if (matrix[r][c] === 1) {
+            rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#111827" />`);
+          }
+        }
+      }
+
+      targetEl.innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="Deterministic QR Matrix">
+          <rect x="0" y="0" width="${size}" height="${size}" fill="#ffffff" />
+          ${rects.join("")}
+        </svg>
+      `;
+    }
+
+    bindStaticAsset(APPLICANT_PHOTO_PATH, "applicant-photo-img", "applicant-photo-fallback");
+    bindStaticAsset(APPLICANT_SIGNATURE_PATH, "PIC/sig.jpeg", "applicant-signature-fallback");
+    bindStaticAsset(QR_CODE_PATH, "qr-code-img", "qr-code-fallback", renderDeterministicQR);
+  </script>
+</body>
+</html>
